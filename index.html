@@ -531,7 +531,7 @@
         <li>ליווי אישי וצמוד לאורך כל התהליך</li>
         <li>הנחה למפת עיצוב אנושי אישית</li>
       </ul>
-      <p class="sub" style="margin-top:16px">לפרטים נוספים ולתיאום – כתבו לי בוואטסאפ</p>
+      <p class="sub" style="margin-top:16px">לפרטים נוספים ולתיאום – <a href="https://wa.me/972535259499" target="_blank" rel="noopener" style="color:var(--gold)">כתבו לי בוואטסאפ</a></p>
       <a href="#contact" class="btn" style="margin-top:20px">למפגש היכרות ללא עלות</a>
       <p class="guarantee">✦ מפגש ראשון ללא עלות וללא התחייבות</p>
     </div>
@@ -568,12 +568,23 @@
   <div class="wrap reveal">
     <h2>הפתרון <span style="color:var(--gold);text-shadow:0 0 25px rgba(142,224,0,.5)">בידיים שלך</span></h2>
     <p>השאירו פרטים למפגש היכרות ומיפוי אנרגטי, ללא עלות וללא התחייבות.</p>
-    <form onsubmit="event.preventDefault();this.innerHTML='<p style=\'grid-column:1/-1;color:var(--gold);font-size:1.2rem;margin:0\'>תודה! אחזור אליך בהקדם ✦</p>'">
-      <input type="text" placeholder="שם מלא" required>
-      <input type="tel" placeholder="טלפון" required>
-      <textarea placeholder="ספרו לי בכמה מילים במה תרצו עזרה (לא חובה)"></textarea>
-      <button class="btn" type="submit">שליחה</button>
+    <form id="lead-form">
+      <input type="text" name="fullname" placeholder="שם מלא" required>
+      <input type="tel" name="phone" placeholder="טלפון" required>
+      <textarea name="msg" placeholder="ספרו לי בכמה מילים במה תרצו עזרה (לא חובה)"></textarea>
+      <button class="btn" type="submit">שליחה בוואטסאפ</button>
     </form>
+    <script>
+      document.getElementById('lead-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var f = e.target;
+        var text = 'היי אילנה, אשמח למפגש היכרות ומיפוי אנרגטי.\n' +
+                   'שם: ' + f.fullname.value + '\n' +
+                   'טלפון: ' + f.phone.value +
+                   (f.msg.value.trim() ? '\n' + f.msg.value.trim() : '');
+        window.open('https://wa.me/972535259499?text=' + encodeURIComponent(text), '_blank');
+      });
+    </script>
   </div>
 </section>
 
