@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>אילנה שר – ריפוי מקור הכאב | טיפול אנרגטי בבעיות בריאות</title>
-<meta name="description" content="הילינג תהליכי וביואורגונומי – 30 שנות ניסיון בליווי אנשים עם כאבים כרוניים, חסימות רגשיות ומצבים מאתגרים. שיחת אבחון אנרגטי ללא התחייבות.">
+<meta name="description" content="הילינג תהליכי וביואורגונומי – 30 שנות ניסיון בליווי אנשים עם כאבים כרוניים, חסימות רגשיות ומצבים מאתגרים. מפגש היכרות ומיפוי אנרגטי ללא עלות.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700&family=Heebo:wght@300;400;500;700&display=swap" rel="stylesheet">
@@ -245,6 +245,7 @@
   .price{font-family:'Frank Ruhl Libre',serif;font-size:3.3rem;color:var(--gold);margin-bottom:6px;text-shadow:0 0 30px rgba(142,224,0,.5)}
   .price small{font-size:1rem;color:var(--muted);font-family:'Heebo',sans-serif;text-shadow:none}
   .guarantee{margin-top:26px;color:var(--muted);font-size:.95rem}
+  .webinar-video{display:block;width:100%;max-width:560px;max-height:70vh;margin:0 auto 10px;border-radius:18px;background:#000;box-shadow:0 0 40px var(--glow)}
 
   /* faq */
   .faq{max-width:820px;margin-inline:auto;display:grid;gap:14px}
@@ -310,7 +311,7 @@
       <li><a href="#offer">סדרת טיפולים</a></li>
       <li><a href="#faq">שאלות</a></li>
     </ul>
-    <a href="#contact" class="btn">לשיחת אבחון</a>
+    <a href="#contact" class="btn">למפגש היכרות</a>
   </div>
 </nav>
 
@@ -324,7 +325,7 @@
       <h1>הריפוי נמצא<br><em>בידיים שלך</em></h1>
       <p>דרך טבעית ועדינה להשתחרר מכאבים, מחסימות רגשיות ומדפוסים שלא הצלחת לפתור עד היום. הטיפול נעשה בלי מגע, וגם מרחוק.</p>
       <div class="actions">
-        <a href="#contact" class="btn">לשיחת אבחון אנרגטי ללא התחייבות</a>
+        <a href="#contact" class="btn">למפגש היכרות ומיפוי אנרגטי ללא עלות</a>
         <a href="#method" class="btn ghost">איך זה עובד?</a>
       </div>
     </div>
@@ -503,22 +504,36 @@
   </div>
 </section>
 
+<!-- WEBINAR -->
+<section id="webinar">
+  <div class="wrap">
+    <div class="offer reveal">
+      <div class="eyebrow">וובינר חינמי</div>
+      <h2>מפגש חי ב-24.12.2026</h2>
+      <p class="sub">בואי להכיר את הגישה, לשמוע סיפורים מהקליניקה ולשאול כל שאלה</p>
+      <video class="webinar-video" src="video/ilana-site.mp4" controls playsinline preload="metadata"></video>
+      <!-- TODO: להחליף את הקישור בכתובת דף הנחיתה להרשמה (שלב 4) -->
+      <a href="#contact" class="btn" style="margin-top:20px">להרשמה לוובינר ללא עלות</a>
+    </div>
+  </div>
+</section>
+
 <!-- OFFER -->
 <section id="offer">
   <div class="wrap">
     <div class="offer reveal">
       <div class="eyebrow">הצעד הראשון</div>
       <h2>סדרת 5 טיפולי הילינג תהליכי</h2>
-      <p class="sub">מתחילים באבחון, ממשיכים בליווי אישי וצמוד לאורך כל הדרך</p>
+      <p class="sub">מתחילים במפגש היכרות, ממשיכים בליווי אישי וצמוד לאורך כל הדרך</p>
       <ul>
-        <li>אבחון אנרגטי בווידאו (15 דקות), "MRI אנרגטי"</li>
+        <li>מפגש היכרות ומיפוי אנרגטי בווידאו (15 דקות)</li>
         <li>5 טיפולי הילינג תהליכי, בקליניקה או מרחוק</li>
         <li>ליווי אישי וצמוד לאורך כל התהליך</li>
         <li>הנחה למפת עיצוב אנושי אישית</li>
       </ul>
-      <div class="price">1,500 ₪ <small>לסדרה המלאה</small></div>
-      <a href="#contact" class="btn" style="margin-top:20px">לתיאום שיחת אבחון ללא עלות</a>
-      <p class="guarantee">✦ שביעות רצון מובטחת · אבחון ראשוני ללא התחייבות</p>
+      <p class="sub" style="margin-top:16px">לפרטים נוספים ולתיאום – כתבו לי בוואטסאפ</p>
+      <a href="#contact" class="btn" style="margin-top:20px">למפגש היכרות ללא עלות</a>
+      <p class="guarantee">✦ מפגש ראשון ללא עלות וללא התחייבות</p>
     </div>
   </div>
 </section>
@@ -530,15 +545,15 @@
     <div class="faq">
       <details class="reveal">
         <summary>איך אדע אם הטיפול יתאים לי?</summary>
-        <p>לשם כך נועדה שיחת האבחון. בשיחה נבדוק יחד אם ואיך אפשר לעזור, ומה נדרש כדי שהתהליך יצליח. רוב המטופלים מדווחים על שיפור כבר במהלך סדרת הטיפולים.</p>
+        <p>לשם כך נועד מפגש ההיכרות. בשיחה נבדוק יחד אם ואיך אפשר לעזור, ומה נדרש כדי שהתהליך יצליח. רוב המטופלים מדווחים על שיפור כבר במהלך סדרת הטיפולים.</p>
       </details>
       <details class="reveal">
         <summary>מה אם הכאב חוזר?</summary>
-        <p>הילינג תהליכי הוא תהליך ולא טיפול חד-פעמי. האבחון המקיף מראה מה דרוש להצלחה, והתמדה היא חלק חשוב מהדרך. בנוסף תקבלו כלים פשוטים לשמירה על התוצאות ביום-יום.</p>
+        <p>הילינג תהליכי הוא תהליך ולא טיפול חד-פעמי. המיפוי האנרגטי מראה מה דרוש להצלחה, והתמדה היא חלק חשוב מהדרך. בנוסף תקבלו כלים פשוטים לשמירה על התוצאות ביום-יום.</p>
       </details>
       <details class="reveal">
         <summary>תוך כמה זמן רואים תוצאות?</summary>
-        <p>זה משתנה מאדם לאדם. בשיחת האבחון תקבלו הערכה של ציפיות סבירות והמלצות מדויקות למצב שלכם.</p>
+        <p>זה משתנה מאדם לאדם. במפגש ההיכרות תקבלו הערכה של ציפיות סבירות והמלצות מדויקות למצב שלכם.</p>
       </details>
       <details class="reveal">
         <summary>האם הטיפול אפשרי מרחוק?</summary>
@@ -552,7 +567,7 @@
 <section class="contact" id="contact">
   <div class="wrap reveal">
     <h2>הפתרון <span style="color:var(--gold);text-shadow:0 0 25px rgba(142,224,0,.5)">בידיים שלך</span></h2>
-    <p>השאירו פרטים לשיחת אבחון אנרגטי, ללא עלות וללא התחייבות.</p>
+    <p>השאירו פרטים למפגש היכרות ומיפוי אנרגטי, ללא עלות וללא התחייבות.</p>
     <form onsubmit="event.preventDefault();this.innerHTML='<p style=\'grid-column:1/-1;color:var(--gold);font-size:1.2rem;margin:0\'>תודה! אחזור אליך בהקדם ✦</p>'">
       <input type="text" placeholder="שם מלא" required>
       <input type="tel" placeholder="טלפון" required>
