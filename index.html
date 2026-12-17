@@ -248,6 +248,11 @@ footer p{max-width:760px;margin:0 auto 8px}
 .w-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .w-video .btn{margin-top:22px}
 @media(max-width:520px){.w-video h3{font-size:1.35rem}}
+.rv-sub{text-align:center;color:var(--muted);margin:-10px 0 26px}
+.rv-grid{columns:3 300px;column-gap:22px}
+.rv{break-inside:avoid;margin:0 0 22px;padding:14px;border-radius:18px;background:var(--card);border:1px solid var(--line);box-shadow:0 10px 30px rgba(0,0,0,.18)}
+.rv img{display:block;width:100%;height:auto;border-radius:12px}
+.rv figcaption{margin-top:10px;font-size:.95rem;color:var(--muted)}.rv figcaption b{color:var(--lime);font-weight:700;margin-inline-end:6px}
 </style>
 </head>
 <body>
@@ -483,7 +488,15 @@ footer p{max-width:760px;margin:0 auto 8px}
 <section id="reviews">
   <div class="wrap">
     <div class="section-title reveal"><h2>מה אומרים מטופלים</h2></div>
-    <div class="reviews reveal"><b style="color:var(--gold)">מקום להמלצות.</b> כאן ייכנסו ההמלצות של המטופלים מדף ההרשמה לוובינר וביקורות מגוגל מפות, אחרי שאילנה תאשר אותן.</div>
+    <p class="rv-sub reveal">הודעות ממטופלים שהגיעו אליי</p>
+    <div class="rv-grid reveal">
+      <figure class="rv"><img src="images/reviews/lea.jpg" alt="הודעת המלצה מלאה" loading="lazy"><figcaption><b>לאה</b> <span>ילידת 1949, מטופלת כ־30 שנה</span></figcaption></figure>
+      <figure class="rv"><img src="images/reviews/haim.jpg" alt="הודעת המלצה מחיים" loading="lazy"><figcaption><b>חיים</b></figcaption></figure>
+      <figure class="rv"><img src="images/reviews/yasmin.jpg" alt="הודעת המלצה מיסמין" loading="lazy"><figcaption><b>יסמין</b> <span>שלוש שנות עבודה משותפת</span></figcaption></figure>
+      <figure class="rv"><img src="images/reviews/ilan.jpg" alt="הודעת המלצה מאילן" loading="lazy"><figcaption><b>אילן</b></figcaption></figure>
+      <figure class="rv"><img src="images/reviews/alon.jpg" alt="הודעת המלצה מד״ר אלון רטר" loading="lazy"><figcaption><b>ד״ר אלון רטר</b> <span>טיפולים דו־שבועיים, כ־3 שנים</span></figcaption></figure>
+      <figure class="rv"><img src="images/reviews/julie.jpg" alt="הודעת המלצה מג׳ולי" loading="lazy"><figcaption><b>ג׳ולי</b></figcaption></figure>
+    </div>
   </div>
 </section>
 
