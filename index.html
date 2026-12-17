@@ -250,6 +250,8 @@
   .webinar-invite h3{margin:22px 0 10px}
   .webinar-list{list-style:none;padding:0;margin:0 auto;max-width:560px;text-align:right;line-height:2}
   .webinar-list li::before{content:none}
+  .video-frame{position:relative;width:100%;max-width:760px;margin:18px auto 0;aspect-ratio:16/9;border-radius:18px;overflow:hidden;box-shadow:0 0 40px var(--glow);background:#000}
+  .video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
   .webinar-note{font-size:.9rem;color:var(--muted);margin-top:16px}
 
   /* faq */
@@ -527,6 +529,20 @@
       </ul>
       <a href="webinar.html" class="btn" style="margin-top:20px">להרשמה לשידור ה-MRI האנרגטי ללא עלות</a>
       <p class="webinar-note">היות והשידור מתקיים בשיתוף פעיל של הקהל, מספר המשתתפים מוגבל. הבטיחו את מקומכם.<br>ההדרכה מיועדת לגברים ונשים כאחד.</p>
+    </div>
+  </div>
+</section>
+
+<!-- WEBINAR VIDEO -->
+<section id="webinar-video">
+  <div class="wrap">
+    <div class="offer reveal">
+      <div class="eyebrow">צפו בסרטון</div>
+      <h2>הצצה לשידור ה-<bdi>MRI</bdi> האנרגטי</h2>
+      <div class="video-frame">
+        <iframe src="https://drive.google.com/file/d/1j3utn8ukyeM7fX-tz63HWoPXl0UEEyMy/preview" title="סרטון: הצצה לשידור ה-MRI האנרגטי" allow="autoplay; fullscreen" allowfullscreen loading="lazy"></iframe>
+      </div>
+      <a href="webinar.html" class="btn" style="margin-top:22px">להרשמה לשידור ללא עלות</a>
     </div>
   </div>
 </section>
