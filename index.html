@@ -693,7 +693,7 @@ footer p{max-width:760px;margin:0 auto 8px}
 <script>
 (()=>{
 const TRACKS=[{id:'flute',name:'חליל למדיטציה',src:'audio/flute.mp3'}];
-const VOL=.35,dock=document.getElementById('sndDock'),main=document.getElementById('sndMain'),lbl=main.querySelector('.lbl'),ic=main.querySelector('.ic'),pick=dock.querySelector('.snd-pick');
+const VOL=.28,dock=document.getElementById('sndDock'),main=document.getElementById('sndMain'),lbl=main.querySelector('.lbl'),ic=main.querySelector('.ic'),pick=dock.querySelector('.snd-pick');
 let audio=new Audio(),cur=TRACKS[0],on=false,fi;
 audio.loop=true;audio.preload='none';audio.volume=0;
 const store={get(){try{return localStorage.getItem('snd-off')}catch(e){return null}},set(v){try{v?localStorage.setItem('snd-off','1'):localStorage.removeItem('snd-off')}catch(e){}}};
