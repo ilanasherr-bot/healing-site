@@ -579,6 +579,7 @@ footer p{max-width:760px;margin:0 auto 8px}
 <footer>
   <p>ריפוי מקור הכאב · אילנה שר · מטפלת מוסמכת בשיטת הביואורגונומיה · חיפה</p>
   <p>המידע באתר אינו מהווה ייעוץ רפואי ואינו תחליף לאבחון או לטיפול רפואי.</p>
+  <p style="font-size:.75rem;opacity:.6">מוזיקה: "Elf Meditation" – Kevin MacLeod (incompetech.com), CC BY 4.0 · דרך Wikimedia Commons</p>
 </footer>
 <div class="dock" id="dock"><a class="btn" href="https://wa.me/972535259499?text=%D7%94%D7%99%D7%99%20%D7%90%D7%99%D7%9C%D7%A0%D7%94%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A7%D7%91%D7%95%D7%A2%20%D7%A9%D7%99%D7%97%D7%AA%20%D7%90%D7%91%D7%97%D7%95%D7%9F%20%D7%9C%D7%9C%D7%90%20%D7%A2%D7%9C%D7%95%D7%AA.%20%D7%94%D7%A9%D7%9D%20%D7%94%D7%9E%D7%9C%D7%90%20%D7%A9%D7%9C%D7%99%3A%20" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.2-.8-2.7-1.1-4.4-3.9-4.6-4.1-.1-.2-1.1-1.4-1.1-2.7s.7-1.9.9-2.2c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>לשיחת אבחון ללא עלות</a></div>
 
@@ -671,6 +672,42 @@ footer p{max-width:760px;margin:0 auto 8px}
   const secs=[...document.querySelectorAll('section[id]')],al=[...links.querySelectorAll('a')];
   const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)al.forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')=='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
   secs.forEach(s=>spy.observe(s));
+})();
+</script>
+<style>
+.snd-dock{position:fixed;left:18px;bottom:18px;z-index:40;display:flex;flex-direction:column;align-items:flex-start;gap:.5em;font:inherit}
+.snd-main{display:flex;align-items:center;gap:.55em;padding:.7em 1.15em;border-radius:999px;border:1px solid rgba(198,242,107,.45);background:rgba(14,62,92,.82);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#fff;font:inherit;font-size:.95rem;cursor:pointer;box-shadow:0 6px 24px rgba(0,0,0,.28);transition:background .3s,transform .3s,color .3s}
+.snd-main:hover{transform:translateY(-2px)}
+.snd-dock.on .snd-main{background:#c8f560;color:#07285a;font-weight:700;border-color:#c8f560;box-shadow:0 0 0 4px rgba(200,245,96,.25),0 8px 26px rgba(0,0,0,.3)}
+.snd-main .ic{font-size:1.1em;line-height:1}
+.snd-pick{display:none;gap:.35em;padding:.3em;border-radius:999px;background:rgba(14,62,92,.82);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(198,242,107,.3)}
+.snd-dock.on .snd-pick{display:flex}
+.snd-pick button{font:inherit;font-size:.82rem;color:#e8eff9;background:transparent;border:0;border-radius:999px;padding:.4em .85em;cursor:pointer}
+.snd-pick button[aria-pressed="true"]{background:rgba(200,245,96,.2);color:#c8f560;font-weight:700}
+@media(max-width:760px){.snd-dock{bottom:96px;left:10px}.snd-main{font-size:.85rem;padding:0;width:48px;height:48px;justify-content:center}.snd-main .lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.snd-dock.on .snd-main{width:auto;padding:.55em .95em}.snd-dock.on .snd-main .lbl{position:static;width:auto;height:auto;clip:auto}.snd-dock.on .snd-pick{display:none}}
+</style>
+<div class="snd-dock" id="sndDock">
+ <div class="snd-pick" role="group" aria-label="בחירת צליל"></div>
+ <button class="snd-main" id="sndMain" type="button"><span class="ic" aria-hidden="true">🎵</span><span class="lbl">מוזיקה להתחברות</span></button>
+</div>
+<script>
+(()=>{
+const TRACKS=[{id:'harp',name:'נבל למדיטציה',src:'audio/harp.mp3'}];
+const VOL=.28,dock=document.getElementById('sndDock'),main=document.getElementById('sndMain'),lbl=main.querySelector('.lbl'),ic=main.querySelector('.ic'),pick=dock.querySelector('.snd-pick');
+let audio=new Audio(),cur=TRACKS[0],on=false,fi;
+audio.loop=true;audio.preload='none';audio.volume=0;
+const store={get(){try{return localStorage.getItem('snd-off')}catch(e){return null}},set(v){try{v?localStorage.setItem('snd-off','1'):localStorage.removeItem('snd-off')}catch(e){}}};
+if(TRACKS.length>1)TRACKS.forEach(t=>{const b=document.createElement('button');b.type='button';b.textContent=t.name;b.dataset.id=t.id;b.setAttribute('aria-pressed',t===cur);b.onclick=()=>choose(t);pick.appendChild(b)});
+function fade(to,sec){clearInterval(fi);const from=audio.volume,steps=Math.max(1,Math.round(sec*20));let i=0;fi=setInterval(()=>{i++;audio.volume=Math.min(1,Math.max(0,from+(to-from)*i/steps));if(i>=steps)clearInterval(fi)},50)}
+function ui(){dock.classList.toggle('on',on);ic.textContent=on?'🔇':'🎵';lbl.textContent=on?'כיבוי מוזיקה':'מוזיקה להתחברות';main.setAttribute('aria-label',on?'כיבוי המוזיקה':'הפעלת מוזיקה שקטה');pick.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===cur.id))}
+function start(){if(!audio.src.endsWith(cur.src))audio.src=cur.src;audio.play().then(()=>fade(VOL,6)).catch(()=>{on=false;ui()});on=true;store.set(false);ui()}
+function stop(){on=false;store.set(true);fade(0,1.5);setTimeout(()=>{if(!on)audio.pause()},1600);ui()}
+function choose(t){if(t===cur)return;cur=t;ui();fade(0,1.2);setTimeout(()=>{audio.src=cur.src;audio.play().then(()=>fade(VOL,3))},1250)}
+main.addEventListener('click',e=>{e.stopPropagation();on?stop():start()});
+pick.addEventListener('click',e=>e.stopPropagation());
+const first=e=>{document.removeEventListener('pointerdown',first,true);if(dock.contains(e.target)||on||store.get())return;start()};
+document.addEventListener('pointerdown',first,true);
+ui();
 })();
 </script>
 </body>
