@@ -718,8 +718,8 @@ function stop(){on=false;store.set(true);fade(0,1.5);setTimeout(()=>{if(!on)audi
 function choose(t){if(t===cur)return;cur=t;ui();fade(0,1.2);setTimeout(()=>{audio.src=cur.src;audio.play().then(()=>fade(VOL,3))},1250)}
 main.addEventListener('click',e=>{e.stopPropagation();on?stop():start()});
 pick.addEventListener('click',e=>e.stopPropagation());
-const first=e=>{document.removeEventListener('pointerdown',first,true);if(dock.contains(e.target)||on||store.get())return;start()};
-document.addEventListener('pointerdown',first,true);
+const first=e=>{['click','touchend'].forEach(t=>document.removeEventListener(t,first,true));if(dock.contains(e.target)||(e.target.closest&&e.target.closest('#mPlay'))||on||store.get())return;start()};
+['click','touchend'].forEach(t=>document.addEventListener(t,first,true));
 ui();
 })();
 </script>
