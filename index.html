@@ -542,12 +542,15 @@ footer p{max-width:760px;margin:0 auto 8px}
       <div class="panel more-card reveal">
         <p>הקלטתי בשבילכם בקול שלי מדיטציה של חלוקת תשומת לב. יש בה תדר שמחבר ומרגיע. אתם מוזמנים להתנסות בה ולהשתתף. מי שרוצה מוזמן לשתף אותי בוואטסאפ איך זה היה לו. ומי שרוצה, יכול גם לקבל אותה ממני במתנה.</p>
         <div class="mplay" id="mPlay"><button type="button" id="mBtn" aria-label="הפעלת המדיטציה">▶</button><div class="bar" id="mBar"><i id="mFill"></i></div><span class="t" id="mTime">0:00 / 8:52</span></div>
+        <audio id="mAudio" src="audio/meditation.mp3" preload="metadata" playsinline></audio>
+        <p class="small" id="mMsg" style="margin:0"><a href="audio/meditation.mp3" target="_blank" rel="noopener" style="color:var(--lime);text-decoration:underline">אם הנגן לא מתחיל, אפשר לפתוח את ההקלטה כאן</a></p>
         <script>
-        (()=>{const a=new Audio('audio/meditation.mp3');a.preload='none';const b=document.getElementById('mBtn'),f=document.getElementById('mFill'),t=document.getElementById('mTime'),bar=document.getElementById('mBar');
+        (()=>{const a=document.getElementById('mAudio'),b=document.getElementById('mBtn'),f=document.getElementById('mFill'),t=document.getElementById('mTime'),bar=document.getElementById('mBar');
         const fmt=s=>{s=Math.floor(s||0);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
-        b.addEventListener('click',e=>{e.stopPropagation();if(a.paused){const sd=document.getElementById('sndDock');if(sd&&sd.classList.contains('on'))document.getElementById('sndMain').click();a.play();b.textContent='❚❚';b.setAttribute('aria-label','השהיית המדיטציה')}else{a.pause();b.textContent='▶';b.setAttribute('aria-label','הפעלת המדיטציה')}});
+        const ui=()=>{b.textContent=a.paused?'▶':'❚❚';b.setAttribute('aria-label',a.paused?'הפעלת המדיטציה':'השהיית המדיטציה')};
+        b.addEventListener('click',e=>{e.stopPropagation();if(a.paused){const p=a.play();if(p&&p.catch)p.catch(()=>{document.getElementById('mMsg').style.fontWeight='700'});const sd=document.getElementById('sndDock');if(sd&&sd.classList.contains('on'))setTimeout(()=>document.getElementById('sndMain').click(),0)}else a.pause()});
+        a.addEventListener('play',ui);a.addEventListener('pause',ui);a.addEventListener('ended',ui);
         a.addEventListener('timeupdate',()=>{const d=a.duration||532;f.style.width=(a.currentTime/d*100)+'%';t.textContent=fmt(a.currentTime)+' / '+fmt(d)});
-        a.addEventListener('ended',()=>{b.textContent='▶'});
         bar.addEventListener('click',e=>{e.stopPropagation();const r=bar.getBoundingClientRect(),d=a.duration||532;a.currentTime=(e.clientX-r.left)/r.width*d});})();
         </script>
         <a class="btn" href="https://wa.me/972535259499?text=%D7%94%D7%99%D7%99%20%D7%90%D7%99%D7%9C%D7%A0%D7%94%2C%20%D7%94%D7%A7%D7%A9%D7%91%D7%AA%D7%99%20%D7%9C%D7%9E%D7%93%D7%99%D7%98%D7%A6%D7%99%D7%94%20%D7%A9%D7%9C%D7%9A%20%D7%91%D7%90%D7%AA%D7%A8.%20" target="_blank" rel="noopener">לשתף אותי בוואטסאפ</a>
