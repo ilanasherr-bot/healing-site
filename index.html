@@ -716,13 +716,14 @@ const store={get(){try{return sessionStorage.getItem('snd-off')}catch(e){return 
 if(TRACKS.length>1)TRACKS.forEach(t=>{const b=document.createElement('button');b.type='button';b.textContent=t.name;b.dataset.id=t.id;b.setAttribute('aria-pressed',t===cur);b.onclick=()=>choose(t);pick.appendChild(b)});
 function fade(to,sec){clearInterval(fi);const from=audio.volume,steps=Math.max(1,Math.round(sec*20));let i=0;fi=setInterval(()=>{i++;audio.volume=Math.min(1,Math.max(0,from+(to-from)*i/steps));if(i>=steps)clearInterval(fi)},50)}
 function ui(){dock.classList.toggle('on',on);ic.textContent=on?'🔇':'🎵';lbl.textContent=on?'כיבוי מוזיקה':'מוזיקה להתחברות';main.setAttribute('aria-label',on?'כיבוי המוזיקה':'הפעלת מוזיקה שקטה');pick.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===cur.id))}
-function start(){if(!audio.src.endsWith(cur.src))audio.src=cur.src;audio.play().then(()=>fade(VOL,6)).catch(()=>{on=false;ui()});on=true;store.set(false);ui()}
+const EV=['click','touchend','pointerup','keydown'];let armed=true;function disarm(){armed=false;EV.forEach(t=>document.removeEventListener(t,first,true))}
+function start(){if(!audio.src.endsWith(cur.src))audio.src=cur.src;const p=audio.play();on=true;store.set(false);ui();if(p&&p.then)p.then(()=>{fade(VOL,6);disarm()}).catch(()=>{on=false;ui()});else disarm()}
 function stop(){on=false;store.set(true);fade(0,1.5);setTimeout(()=>{if(!on)audio.pause()},1600);ui()}
 function choose(t){if(t===cur)return;cur=t;ui();fade(0,1.2);setTimeout(()=>{audio.src=cur.src;audio.play().then(()=>fade(VOL,3))},1250)}
 main.addEventListener('click',e=>{e.stopPropagation();on?stop():start()});
 pick.addEventListener('click',e=>e.stopPropagation());
-const first=e=>{['click','touchend'].forEach(t=>document.removeEventListener(t,first,true));if(dock.contains(e.target)||(e.target.closest&&e.target.closest('#mPlay'))||on||store.get())return;start()};
-['click','touchend'].forEach(t=>document.addEventListener(t,first,true));
+function first(e){if(!armed)return;if(dock.contains(e.target)||(e.target.closest&&e.target.closest('#mPlay'))){disarm();return}if(on||store.get()){disarm();return}start()}
+EV.forEach(t=>document.addEventListener(t,first,true));
 ui();
 })();
 </script>
