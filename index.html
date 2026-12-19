@@ -353,6 +353,26 @@ footer p{max-width:760px;margin:0 auto 8px}
   </div>
 </header>
 
+<section id="guide">
+  <div class="wrap">
+    <div class="panel guide reveal">
+      <h2>מה מחכה לכם פה?</h2>
+      <p class="g-sub">אפשר ללחוץ כאן, או על הכפתורים למעלה</p>
+      <ul>
+        <li><a href="#radio"><b>אבחון חי</b><span>לשמוע אבחון אמיתי ששודר ברדיו</span></a></li>
+        <li><a href="#about"><b>מי אני</b><span>מי אני, ואיך אני רואה את האדם כולו</span></a></li>
+        <li><a href="#way"><b>איך עובדים</b><span>שלושה שלבים, משיחת האבחון ועד ריפוי עמוק</span></a></li>
+        <li><a href="#remote"><b>מרחוק</b><span>איך הטיפול עובד מרחוק, בארץ ובעולם</span></a></li>
+        <li><a href="#webinar"><b>וובינר</b><span>וובינר חי וחינמי על ה־MRI האנרגטי</span></a></li>
+        <li><a href="#training"><b>הכשרה</b><span>הכשרת מטפלים, ותלמידים מספרים</span></a></li>
+        <li><a href="#faq"><b>שאלות</b><span>תשובות לשאלות שאנשים שואלים</span></a></li>
+        <li><a href="#meditation"><b>מדיטציה</b><span>מדיטציה בקול שלי, להאזנה עכשיו</span></a></li>
+        <li><a href="#contact"><b>צרי קשר</b><span>לשיחת אבחון ללא עלות</span></a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
 <section id="pain">
   <div class="wrap">
     <div class="section-title reveal"><h2>את מכירה את זה?</h2><p>רופאים, בדיקות, כדורים, דיקור, תזונה. לפעמים הוקל ולפעמים לא.</p></div>
@@ -526,6 +546,7 @@ footer p{max-width:760px;margin:0 auto 8px}
 .more-card p{color:var(--muted);margin:0}
 .more-card .btn{align-self:flex-start;margin-top:auto}
 .train-video{margin:26px auto 22px;max-width:720px}.tv-cap{color:var(--lime);font-weight:500}.tv-frame{position:relative;aspect-ratio:16/9;border-radius:22px;overflow:hidden;background:#07285a;box-shadow:0 14px 40px rgba(0,0,0,.3)}.tv-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}.tv-cap{font-size:1.1rem;margin-bottom:4px}.tv-note{font-size:.85rem;opacity:.75;margin-bottom:14px}.tv-link{margin-top:10px;font-size:.9rem}.tv-link a{color:var(--lime);text-decoration:underline}
+#guide{padding-top:10px;padding-bottom:10px}.guide{max-width:860px;margin-inline:auto;padding:34px 30px;text-align:center;border-radius:40px;background:radial-gradient(ellipse at 50% 0%,rgba(200,240,160,.14),transparent 65%),var(--card)}.guide h2{color:var(--gold);font-size:1.6rem;margin-bottom:4px}.g-sub{opacity:.75;font-size:.92rem;margin-bottom:18px}.guide ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:8px 22px;text-align:right;padding:0;margin:0}.guide li a{display:flex;align-items:baseline;gap:4px 8px;flex-wrap:wrap;padding:5px 10px;line-height:1.5;border-radius:14px;color:inherit;text-decoration:none;transition:background .25s}.guide li a::before{content:"";flex:0 0 8px;height:8px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 4px rgba(198,242,107,.16);align-self:center}.guide li a:hover{background:rgba(255,255,255,.06)}.guide b{color:var(--lime);font-weight:700}.guide span{opacity:.88;font-size:.95rem}@media(max-width:640px){.guide ul{grid-template-columns:1fr;gap:2px}.guide{padding:24px 14px}.guide span{font-size:.86rem}.guide h2{font-size:1.4rem}}
 .yt-ic{width:58px;height:40px;border-radius:12px;background:#ff3d3d;display:grid;place-items:center;box-shadow:0 6px 20px rgba(255,61,61,.35)}
 .yt-ic::after{content:"";border-style:solid;border-width:9px 0 9px 15px;border-color:transparent transparent transparent #fff;margin-left:3px}
 .vthumb{position:relative;display:block;border-radius:18px;overflow:hidden;aspect-ratio:16/9;background:#07285a}
@@ -733,6 +754,15 @@ function first(e){if(!armed)return;if(dock.contains(e.target)||(e.target.closest
 EV.forEach(t=>document.addEventListener(t,first,true));
 ui();
 })();
+</script>
+<script>
+/* קפיצה מדויקת לחלקים: תמונות שנטענות בדרך מזיזות את הדף, אז מתקנים את המיקום אחרי הגלילה */
+document.addEventListener('click',function(e){
+  var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;
+  var id=a.getAttribute('href').slice(1);var t=id&&document.getElementById(id);if(!t)return;
+  var fix=function(){var top=t.getBoundingClientRect().top;if(Math.abs(top-90)>40){t.scrollIntoView({behavior:'auto',block:'start'})}};
+  [900,1700,2600].forEach(function(ms){setTimeout(fix,ms)});
+});
 </script>
 </body>
 </html>
