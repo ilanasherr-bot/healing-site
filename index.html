@@ -712,7 +712,7 @@ const TRACKS=[{id:'harp',name:'נבל למדיטציה',src:'audio/harp.mp3'}];
 const VOL=.28,dock=document.getElementById('sndDock'),main=document.getElementById('sndMain'),lbl=main.querySelector('.lbl'),ic=main.querySelector('.ic'),pick=dock.querySelector('.snd-pick');
 let audio=new Audio(),cur=TRACKS[0],on=false,fi;
 audio.loop=true;audio.preload='none';audio.volume=0;
-const store={get(){try{return localStorage.getItem('snd-off')}catch(e){return null}},set(v){try{v?localStorage.setItem('snd-off','1'):localStorage.removeItem('snd-off')}catch(e){}}};
+const store={get(){try{return sessionStorage.getItem('snd-off')}catch(e){return null}},set(v){try{v?sessionStorage.setItem('snd-off','1'):sessionStorage.removeItem('snd-off')}catch(e){}}};try{localStorage.removeItem('snd-off')}catch(e){}
 if(TRACKS.length>1)TRACKS.forEach(t=>{const b=document.createElement('button');b.type='button';b.textContent=t.name;b.dataset.id=t.id;b.setAttribute('aria-pressed',t===cur);b.onclick=()=>choose(t);pick.appendChild(b)});
 function fade(to,sec){clearInterval(fi);const from=audio.volume,steps=Math.max(1,Math.round(sec*20));let i=0;fi=setInterval(()=>{i++;audio.volume=Math.min(1,Math.max(0,from+(to-from)*i/steps));if(i>=steps)clearInterval(fi)},50)}
 function ui(){dock.classList.toggle('on',on);ic.textContent=on?'🔇':'🎵';lbl.textContent=on?'כיבוי מוזיקה':'מוזיקה להתחברות';main.setAttribute('aria-label',on?'כיבוי המוזיקה':'הפעלת מוזיקה שקטה');pick.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===cur.id))}
